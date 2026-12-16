@@ -139,3 +139,17 @@ public/data-sync.js         Sinkronisasi data bersama di browser
 public/auth.js              Verifikasi PIN Admin dan utilitas akun lama
 vite.config.js              Konfigurasi Vite dan HTTPS lokal
 ```
+
+## Data Science (Jalur DS)
+
+### Peran & Ruang Lingkup
+- **Tujuan:** Mendukung pemantauan pemasukan dan operasional harian UMKM **Ayam Goreng Bawang Putih Bu Ningsih** melalui pembersihan/standardisasi data, perhitungan metrik penjualan & rekap, visualisasi/analisis ringkasan, serta penyediaan data yang tervalidasi untuk kebutuhan tim dan evaluasi proyek.
+- **Sumber Data & Koneksi:**
+  - Data transaksi awal/pengujian (`data_transaksi_bu_ningsih.xlsx` dan/atau data uji yang relevan) serta tabel basis data pada Supabase (seperti `public.transaksi`, `public.katalog_produk`, dan `public.pengeluaran` sesuai skema aplikasi).
+  - Pengolahan dan koneksi basis data dijalankan melalui notebook `capstone.ipynb` menggunakan klien Supabase (`create_client`), dengan kredensial disimpan secara aman (tidak di-hardcode pada berkas publik).
+
+### Alur Pengolahan, Analisis & Validasi
+- **Data Wrangling & Standardisasi:** Merapikan inkonsistensi penulisan (seperti spasi berlebih/ganda dan kapitalisasi) pada nama menu, kanal pemesanan, serta metode pembayaran agar kategori konsisten saat dianalisis dan direkap.
+- **Analisis & Penyajian Temuan:** Menghitung metrik utama penjualan (total pemasukan/omzet, jumlah transaksi, total item/porsi terjual, rata-rata nilai transaksi, serta rincian kanal dan metode pembayaran) dan menyajikannya dalam bentuk tabel/grafik ringkasan beserta catatan rekomendasi operasional.
+- **Pemeriksaan Ketepatan & Keterbatasan Data:** Memeriksa kecocokan hasil perhitungan/rekap data sebelum digunakan pada solusi akhir. Keterbatasan data (seperti tanggal sumber yang belum seragam/valid atau nilai transaksi yang kosong pada sebagian catatan) diperhitungkan agar kesimpulan tidak disalahartikan sebagai kondisi operasional penuh.
+
